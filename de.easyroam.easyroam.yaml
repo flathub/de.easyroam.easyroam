@@ -2,8 +2,8 @@ id: de.easyroam.easyroam
 runtime: org.gnome.Platform
 runtime-version: '49'
 sdk: org.gnome.Sdk
-command: easyroam
 separate-locales: false
+command: easyroam
 finish-args:
   - --share=ipc
   - --socket=fallback-x11
@@ -31,6 +31,7 @@ modules:
           project-id: 14944
           stable-only: true
           url-template: https://github.com/jpirko/libndp/archive/v$version.tar.gz
+
   # https://github.com/flathub/org.gnome.NetworkDisplays/blob/37f11973af1c6335d08bbf78beb737a48ca94f39/files/NetworkManager/NetworkManager.json#L27-L67
   - name: NetworkManager
     buildsystem: meson
@@ -90,12 +91,12 @@ modules:
       - install -Dm755 apply_extra ${FLATPAK_DEST}/bin/apply_extra
     sources:
       - type: extra-data
-        filename: easyroam.snap
-        only-arches:
-          - x86_64
         url: https://api.snapcraft.io/api/v1/snaps/download/K39hKMJWqabSZF9YQ99cdPULXDsUDyXb_1.snap
         sha256: 886f64607e510d2c418a9263319d6b49f1b229c72789046bf1332c1356e983bb
         size: 38699008
+        filename: easyroam.snap
+        only-arches:
+          - x86_64
         x-checker-data:
           type: snapcraft
           name: easyroam
@@ -108,10 +109,9 @@ modules:
       - type: file
         path: de.easyroam.easyroam.png
       - type: script
-        dest-filename: apply_extra
         commands:
           - unsquashfs -quiet -no-progress easyroam.snap
-          # TODO: Remove unused files from snap
           - mkdir snap
           - mv squashfs-root/* snap/
           - rm -r squashfs-root easyroam.snap
+        dest-filename: apply_extra
