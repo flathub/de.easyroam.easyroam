@@ -78,6 +78,8 @@ modules:
         x-checker-data:
           type: git
           tag-pattern: ^(1\.46\.[\d]+)$
+      - type: patch
+        path: libnm-strip-ca-path.patch
 
   - name: easyroam-connect-desktop
     buildsystem: simple
