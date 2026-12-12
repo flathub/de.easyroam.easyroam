@@ -1,0 +1,24 @@
+diff --git a/src/libnm-client-impl/nm-client.c b/src/libnm-client-impl/nm-client.c
+index dc2962caab..5a34a18752 100644
+--- a/src/libnm-client-impl/nm-client.c
++++ b/src/libnm-client-impl/nm-client.c
+@@ -5797,8 +5797,19 @@ nm_client_add_connection_async(NMClient           *client,
+                                GAsyncReadyCallback callback,
+                                gpointer            user_data)
+ {
++    NMSetting8021x *s_8021x;
++
+     g_return_if_fail(NM_IS_CONNECTION(connection));
+ 
++    s_8021x = nm_connection_get_setting_802_1x(connection);
++    if (s_8021x)
++        g_object_set(s_8021x,
++                     NM_SETTING_802_1X_CA_PATH,
++                     NULL,
++                     NM_SETTING_802_1X_PHASE2_CA_PATH,
++                     NULL,
++                     NULL);
++
+     _add_connection_call(client,
+                          nm_client_add_connection_async,
+                          TRUE,
