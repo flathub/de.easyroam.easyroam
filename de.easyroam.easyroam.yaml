@@ -62,8 +62,6 @@ modules:
       - -Dlibpsl=false
       - -Dqt=false
       - -Dnm_cloud_setup=false
-      #- -Dnbft=false
-      #- -Dman=false
     cleanup:
       - /bin
       - /etc
@@ -79,7 +77,7 @@ modules:
         commit: c6226cde087fb77911749148f50e927f22f78c9c
         x-checker-data:
           type: git
-          tag-pattern: ^([\d.]+)$
+          tag-pattern: ^(1\.46\.[\d]+)$
 
   - name: easyroam-connect-desktop
     buildsystem: simple
